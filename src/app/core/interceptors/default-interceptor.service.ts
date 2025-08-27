@@ -9,6 +9,13 @@ import { NotificationService, MESSAGE_ERROR } from '@shared';
 import { TokenData } from '../interfaces/token.interface';
 import { TokenService } from '../auth/services/token.service';
 
+export enum STATUS {
+  UNAUTHORIZED = 401,
+  FORBIDDEN = 403,
+  NOT_FOUND = 404,
+  INTERNAL_SERVER_ERROR = 500,
+}
+
 export const defaultInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const tokenService = inject(TokenService);
@@ -19,8 +26,9 @@ export const defaultInterceptor: HttpInterceptorFn = (req, next) => {
   };
 
   const handleError = (errorResponse: HttpErrorResponse) => {
+    console.log('Error HTTP Interceptor', errorResponse);
     switch (errorResponse.status) {
-      case 401:
+      case STATUS.UNAUTHORIZED:
         if (errorResponse instanceof HttpErrorResponse) {
           const { error } = errorResponse;
           const message = error ? error.message : errorResponse.message;
@@ -29,16 +37,16 @@ export const defaultInterceptor: HttpInterceptorFn = (req, next) => {
           goToError('/401');
         }
         break;
-      case 403:
-      case 404:
-      case 405:
+      case STATUS.FORBIDDEN:
+      case STATUS.NOT_FOUND:
+      case STATUS.INTERNAL_SERVER_ERROR:
         goToError('/404');
         break;
       case 400:
         if (errorResponse instanceof HttpErrorResponse) {
           const { error } = errorResponse;
           const message = (error ? error.message : errorResponse.message) || MESSAGE_ERROR;
-
+          console.log('Error 400', message);
           notificationService.error(message);
         }
         break;

@@ -1,5 +1,6 @@
 export interface TokenData {
   idCompany: number;
+  guidCompany: string;
   idUser: number;
   guidUser: string;
   nameUser: string;

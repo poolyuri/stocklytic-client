@@ -2,11 +2,12 @@ import { inject, Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 
-import { Menu, NotificationService } from '@shared';
+import { loadUbigeo, Menu, NotificationService } from '@shared';
 import { 
   loadGroupers, 
   loadUsers, isCreatedUserDone, isUpdatedUserDone, isDeletedUserDone } from '@features';
 import { isUpdatedProfileDone } from '@features/profile/general/state/profile.selector';
+
 
 @Injectable({
   providedIn: 'root',
@@ -47,6 +48,7 @@ export class ReduxService {
 
   private dispatchConfigurations(): void {
     this.store.dispatch(loadGroupers());
+    this.store.dispatch(loadUbigeo());
   }
 
   private dispatchProfile(): void { }

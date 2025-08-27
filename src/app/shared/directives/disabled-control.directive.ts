@@ -2,15 +2,15 @@ import { Directive, Input, OnChanges, inject } from '@angular/core';
 import { NgControl } from '@angular/forms';
 
 @Directive({
-  selector: '[disableControl]',
+  selector: '[disabledControl]',
 })
 export class DisabledControlDirective implements OnChanges {
   private readonly ngControl = inject(NgControl, { optional: true });
 
-  @Input() disableControl = false;
+  @Input() disabledControl = false;
 
   ngOnChanges(): void {
-    if (this.disableControl) {
+    if (this.disabledControl) {
       this.ngControl?.control?.disable();
     } else {
       this.ngControl?.control?.enable();

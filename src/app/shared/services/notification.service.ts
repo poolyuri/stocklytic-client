@@ -7,7 +7,7 @@ import { MatSnackBar, MatSnackBarConfig } from '@angular/material/snack-bar';
 export class NotificationService {
   private readonly snackBar = inject(MatSnackBar);
   private readonly zone = inject(NgZone);
-  private readonly duration: number = 3500;
+  private readonly duration: number = 4000;
 
   default(message: string) {
     this.show(message, {

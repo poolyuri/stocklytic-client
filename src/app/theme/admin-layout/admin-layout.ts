@@ -58,7 +58,7 @@ const MONITOR_MEDIAQUERY = 'screen and (min-width: 960px)';
   },
   animations: [routeAnimations]
 })
-export class AdminLayout implements OnInit, OnDestroy {
+export class AdminLayout implements OnDestroy {
   @ViewChild('sidenav', { static: true }) sidenav!: MatSidenav;
   @ViewChild('content', { static: true }) content!: MatSidenavContent;
 
@@ -67,8 +67,6 @@ export class AdminLayout implements OnInit, OnDestroy {
   private readonly settings = inject(SettingsService);
 
   options = this.settings.options;
-
-  public loading: boolean = false;
   private isMobileScreen: boolean = false;
 
   private isContentWidthFixed = true;
@@ -90,29 +88,20 @@ export class AdminLayout implements OnInit, OnDestroy {
     );
   }
 
-  activeThemeCssClass: string = '';
   private layoutChangesSubscription = Subscription.EMPTY;
-
-  ngOnInit(): void {
-    this.initializePage();
-  }
 
   ngOnDestroy(): void {
     this.layoutChangesSubscription.unsubscribe();
   }
 
-  initializePage(): void {
+  constructor() {
     this.layoutChangesSubscription = this.breakpointObserver
       .observe([MOBILE_MEDIAQUERY, TABLET_MEDIAQUERY, MONITOR_MEDIAQUERY])
       .subscribe(state => {
-        // Use setTimeout with 0 delay to avoid ExpressionChangedAfterItHasBeenCheckedError
-        setTimeout(() => {
-          this.options.sidenavOpened = true;
-
-          this.isMobileScreen = state.breakpoints[MOBILE_MEDIAQUERY];
-          this.options.sidenavCollapsed = state.breakpoints[TABLET_MEDIAQUERY];
-          this.isContentWidthFixed = state.breakpoints[MONITOR_MEDIAQUERY];
-        }, 0);
+        this.options.sidenavOpened = true;
+        this.isMobileScreen = state.breakpoints[MOBILE_MEDIAQUERY];
+        this.options.sidenavCollapsed = state.breakpoints[TABLET_MEDIAQUERY];
+        this.isContentWidthFixed = state.breakpoints[MONITOR_MEDIAQUERY];
       });
 
     this.router.events.pipe(filter(event => event instanceof NavigationEnd)).subscribe(e => {

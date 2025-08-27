@@ -1,0 +1,13 @@
+<mat-dialog-content>
+  <p>
+    ¿Está seguro de {{ data.idState === 1 ? "desactivar" : "activar" }} el
+    registro <strong>{{ data.message }}</strong
+    >?
+  </p>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton="filled" [loading]="loading" (click)="onDelete()">
+    {{ data.idState === 1 ? "Desactivar" : "Activar" }}
+  </button>
+  <button matButton="filled" mat-dialog-close>Cancelar</button>
+</mat-dialog-actions>

@@ -13,7 +13,10 @@ export * from './config/startup.service';
 export * from './config/storage.service';
 
 // interceptors
+export * from './interceptors/api-interceptor';
+export * from './interceptors/base-url-interceptor';
 export * from './interceptors/default-interceptor.service';
+export * from './interceptors/logging-interceptor';
 
 // interfaces
 export * from './interfaces/breadcrumb.interface';

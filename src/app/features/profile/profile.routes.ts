@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 
-import { SettingsComponent } from './settings/settings.component';
-import { GeneralComponent } from './general/components/general.component';
+import { Settings } from './settings/settings';
+import { General } from './general/components/general';
 
 export const routes: Routes = [
-  { path: 'general', component: GeneralComponent, data: { animation: 'general' } },
-  { path: 'settings', component: SettingsComponent, data: { animation: 'settings' } },
+  { path: 'general', component: General, data: { animation: 'general' } },
+  { path: 'settings', component: Settings, data: { animation: 'settings' } },
 ];

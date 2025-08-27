@@ -1,0 +1,156 @@
+<h2 mat-dialog-title>{{ data.primaryKey === 0 ? "Nueva" : "Editar" }} Sucursal</h2>
+<mat-dialog-content>
+  <form [formGroup]="branchForm" class="form-field-full">
+    <div class="row">
+      <div class="col-sm-8">
+        <mat-form-field>
+          <mat-label>Nombre sucursal</mat-label>
+          <input matInput 
+            formControlName="nameBranch" 
+            placeholder="Nombre sucursal"
+            required 
+          />
+          @if (branchForm.get('nameBranch')!.invalid) {
+            <mat-error>
+              {{
+                formMessage(branchForm.get('nameBranch')!, {
+                  name: 'Nombre sucursal',
+                  minLength: 3,
+                  maxLength: 200
+                })
+              }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput 
+            formControlName="email"
+            placeholder="Email"
+            autocomplete="off"
+            required 
+          />
+          <mat-icon matSuffix>email</mat-icon>
+          @if (branchForm.get('email')!.invalid) {
+            <mat-error>
+              {{ 
+                formMessage(branchForm.get('email')!, { 
+                  name: 'Email',
+                  minLength: 3,
+                  maxLength: 50
+                }) 
+              }}
+            </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-8">
+        <mat-form-field>
+          <mat-label>Dirección fiscal</mat-label>
+          <input matInput 
+            formControlName="fiscalAddress"
+            placeholder="Dirección fiscal"
+            autocomplete="off" 
+          />
+          @if (branchForm.get('fiscalAddress')!.invalid) {
+            <mat-error>
+              {{
+                formMessage(branchForm.get('fiscalAddress')!, {
+                  name: 'Dirección fiscal',
+                  minLength: 3,
+                  maxLength: 200
+                })
+              }}
+            </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Teléfono</mat-label>
+          <input matInput
+            #phone1
+            formControlName="phoneNumber"
+            appOnlynumber
+            placeholder="Teléfono"
+            autocomplete="off" />
+          <mat-icon matSuffix>smartphone</mat-icon>
+          <mat-hint align="end">{{ phone1.value.length }} / 9</mat-hint>
+          @if (branchForm.get('phoneNumber')!.invalid) {
+            <mat-error>
+              {{
+                formMessage(branchForm.get('phoneNumber')!, {
+                  name: 'Teléfono',
+                  minLength: 3,
+                  maxLength: 9,
+                  type: 'digits'
+                })
+              }}
+            </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Departamento</mat-label>
+          <mat-select formControlName="idDepartment" 
+            (selectionChange)="onDepartmentChange($event)">
+            <mat-option>-- Ninguno --</mat-option>
+            @for (department of departments; track $index) {
+              <mat-option [value]="department.idDepartment">
+                {{ department.departmentName }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Provincia</mat-label>
+          <mat-select formControlName="idProvince"
+            (selectionChange)="onProvinceChange($event)">
+            <mat-option>-- Ninguno --</mat-option>
+            @for (province of provinces; track $index) {  
+              <mat-option
+                [value]="province.idProvince">
+                {{ province.provinceName }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Distrito</mat-label>
+          <mat-select formControlName="idDistrict">
+            <mat-option>-- Ninguno --</mat-option>
+            @for (district of districts; track $index) {
+              <mat-option
+                [value]="district.idDistrict">
+                {{ district.districtName }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button
+    matButton="filled"
+    [disabled]="branchForm.invalid"
+    [loading]="loading"
+    (click)="onSave()"
+  >
+    {{ data.primaryKey === 0 ? "Crear" : "Actualizar" }}
+  </button>
+  <button matButton="filled" mat-dialog-close>Cancelar</button>
+</mat-dialog-actions>
+

@@ -1,0 +1,273 @@
+<h2 mat-dialog-title>{{ data.primaryKey === 0 ? "Nueva" : "Editar" }} Empresa</h2>
+<mat-dialog-content>
+  <form [formGroup]="companyForm" class="form-field-full">
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>RUC</mat-label>
+          <input
+            matInput
+            formControlName="documentNumber"
+            placeholder="RUC"
+            autocomplete="off"
+            required
+          />
+          @if (companyForm.get('documentNumber')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("documentNumber")!, {
+                name: "RUC",
+                minLength: 11,
+                maxLength: 11
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-8">
+        <mat-form-field>
+          <mat-label>Razón social</mat-label>
+          <input
+            matInput
+            formControlName="businessName"
+            placeholder="Razón social"
+            required
+          />
+          @if (companyForm.get('businessName')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("businessName")!, {
+                name: "Razón social",
+                minLength: 3,
+                maxLength: 200
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Teléfono</mat-label>
+          <input
+            matInput
+            #phone1
+            formControlName="phoneNumber"
+            appOnlynumber
+            placeholder="Teléfono"
+            autocomplete="off"
+          />
+          <mat-icon matSuffix>smartphone</mat-icon>
+          <mat-hint align="end">{{ phone1.value.length }} / 9</mat-hint>
+          @if (companyForm.get('phoneNumber')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("phoneNumber")!, {
+                name: "Teléfono",
+                minLength: 3,
+                maxLength: 9,
+                type: "digits"
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-8">
+        <mat-form-field>
+          <mat-label>Nombre comercial</mat-label>
+          <input
+            matInput
+            formControlName="tradeName"
+            placeholder="Nombre comercial"
+          />
+          @if (companyForm.get('tradeName')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("tradeName")!, {
+                name: "Nombre comercial",
+                minLength: 3,
+                maxLength: 200
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            formControlName="email"
+            placeholder="Email"
+            autocomplete="off"
+            required
+          />
+          <mat-icon matSuffix>email</mat-icon>
+          @if (companyForm.get('email')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("email")!, {
+                name: "Email",
+                minLength: 3,
+                maxLength: 50
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-8">
+        <mat-form-field>
+          <mat-label>Dirección fiscal</mat-label>
+          <input
+            matInput
+            formControlName="fiscalAddress"
+            placeholder="Dirección fiscal"
+            autocomplete="off"
+          />
+          @if (companyForm.get('fiscalAddress')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("fiscalAddress")!, {
+                name: "Dirección fiscal",
+                minLength: 3,
+                maxLength: 200
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Departamento</mat-label>
+          <mat-select
+            formControlName="idDepartment"
+            (selectionChange)="onDepartmentChange($event)"
+          >
+            <mat-option>-- Ninguno --</mat-option>
+            @for (department of departments; track $index) {
+            <mat-option [value]="department.idDepartment">
+              {{ department.departmentName }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Provincia</mat-label>
+          <mat-select
+            formControlName="idProvince"
+            (selectionChange)="onProvinceChange($event)"
+          >
+            <mat-option>-- Ninguno --</mat-option>
+            @for (province of provinces; track $index) {
+            <mat-option [value]="province.idProvince">
+              {{ province.provinceName }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Distrito</mat-label>
+          <mat-select formControlName="idDistrict">
+            <mat-option>-- Ninguno --</mat-option>
+            @for (district of districts; track $index) {
+            <mat-option [value]="district.idDistrict">
+              {{ district.districtName }}
+            </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Número decimales</mat-label>
+          <input
+            matInput
+            type="number"
+            formControlName="numberDecimal"
+            placeholder="Número decimales"
+            autocomplete="off"
+          />
+          @if (companyForm.get('numberDecimal')!.invalid) {
+          <mat-error>
+            {{
+              formMessage(companyForm.get("numberDecimal")!, {
+                name: "Número decimales",
+                minLength: 1,
+                maxLength: 8,
+                type: "values"
+              })
+            }}
+          </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Régimen</mat-label>
+          <mat-select required formControlName="i024TypeRegime">
+            <mat-option [value]="0">-- Ninguno --</mat-option>
+            @for (typeRegime of typeRegimes$ | async; track $index) {
+            <mat-option [value]="typeRegime.idGrouperDetail">
+              {{ typeRegime.name }}
+            </mat-option>
+            }
+          </mat-select>
+          @if (companyForm.get('i024TypeRegime')!.invalid) {
+          <mat-error> Tipo documento es requerido </mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-slide-toggle class="form-toggle" formControlName="useCash">
+          Usar Caja
+        </mat-slide-toggle>
+      </div>
+      <div class="col-sm-4">
+        <mat-slide-toggle 
+          class="form-toggle" 
+          formControlName="useWarehouse">
+          ¿Multiple almacén?
+        </mat-slide-toggle>
+      </div>
+      <div class="col-sm-4">
+        <mat-slide-toggle
+          class="form-toggle"
+          formControlName="isInvoiceCredit"
+          matTooltip="Informar a SUNAT si una factura es a crédito"
+        >
+          ¿Factura a crédito?
+        </mat-slide-toggle>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button
+    matButton="filled"
+    [disabled]="companyForm.invalid"
+    [loading]="loading"
+    (click)="onSave()"
+  >
+    {{ data.primaryKey === 0 ? "Crear" : "Actualizar" }}
+  </button>
+  <button matButton="filled" mat-dialog-close>Cancelar</button>
+</mat-dialog-actions>

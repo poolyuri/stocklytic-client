@@ -1,0 +1,206 @@
+<h2 mat-dialog-title>Configurar licencias</h2>
+<mat-dialog-content>
+  <form [formGroup]="companyLicenceForm" class="form-field-full">
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Tipo licencia</mat-label>
+          <mat-select 
+            formControlName="i025TypeLicence"
+            (selectionChange)="onSelectTypeLicence($event)">
+            <mat-option>-- Ninguno --</mat-option>
+            @for (typeLicence of typesLicences$ | async; track $index) {
+              <mat-option 
+                [value]="typeLicence.idGrouperDetail">
+                {{ typeLicence.name }}
+              </mat-option>
+            }
+          </mat-select>
+          @if (companyLicenceForm.get('i025TypeLicence')!.invalid) {
+            <mat-error>
+              Tipo licencia es requerido
+            </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Fecha inicial</mat-label>
+          <input matInput
+            formControlName="dateLicenceStart"
+            [matDatepicker]="dateLicenceStart" 
+            autocomplete="off"
+            placeholder="Fecha inicial"
+            (dateInput)="onChangeDate($event)"
+            (focus)="dateLicenceStart.open()"
+            [min]="minDateLicenceStart">
+          <mat-datepicker-toggle matSuffix [for]="dateLicenceStart">
+          </mat-datepicker-toggle>
+          <mat-datepicker #dateLicenceStart></mat-datepicker>
+          <mat-hint align="end">DD/MM/YYYY</mat-hint>
+          @if (companyLicenceForm.get('dateLicenceStart')!.invalid) {
+            <mat-error>
+              Fecha inicial es requerida
+            </mat-error>
+          }
+        </mat-form-field>
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Fecha final</mat-label>
+          <input matInput
+            [disabledControl]="true"
+            formControlName="dateLicenceFinal"
+            [matDatepicker]="dateLicenceFinal" 
+            autocomplete="off"
+            (focus)="dateLicenceFinal.open()">
+          <mat-datepicker-toggle matSuffix [for]="dateLicenceFinal">
+          </mat-datepicker-toggle>
+          <mat-datepicker #dateLicenceFinal></mat-datepicker>
+          <mat-hint align="end">DD/MM/YYYY</mat-hint>
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Precio mes</mat-label>
+          <input matInput
+            type="number"
+            formControlName="priceMonth"
+            placeholder="Precio mes"
+            autocomplete="off"
+            min="0"
+            (input)="onChangePrice($event)"
+            decimalFormatter />
+          @if (companyLicenceForm.get('priceMonth')!.invalid) {
+            <mat-error>
+              {{ 
+              formMessage(companyLicenceForm.get('priceMonth')!, {
+                  name: 'Precio mes',
+                  minLength: 1,
+                  maxLength: 999,
+                  type: 'values'
+                })
+              }}
+            </mat-error>
+          }
+        </mat-form-field> 
+      </div>
+      <div class="col-sm-4">
+        <mat-form-field>
+          <mat-label>Precio total</mat-label>
+          <input matInput
+            type="number"
+            formControlName="priceTotal"
+            placeholder="Precio total"
+            autocomplete="off"
+            min="0"
+            [disabledControl]="true"
+            decimalFormatter />
+        </mat-form-field> 
+      </div>
+    </div>
+  </form>
+  <div class="table-main">
+    <div class="table-progress">
+      @if (loadingResults) {
+        <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+      }
+    </div>
+    <div class="mat-table-container">
+      <table mat-table [dataSource]="dataSource">
+              
+        <!-- ID Column -->
+        <ng-container matColumnDef="idCompanyLicence">
+          <th mat-header-cell *matHeaderCellDef> ID </th>
+          <td mat-cell *matCellDef="let row"> {{row.idCompanyLicence}} </td>
+        </ng-container>
+
+        <!-- Name Type Licence Column -->
+        <ng-container matColumnDef="nameTypeLicence">
+          <th mat-header-cell *matHeaderCellDef> Tipo licencia </th>
+          <td mat-cell *matCellDef="let row"> {{row.nameTypeLicence}} </td>
+        </ng-container>
+
+        <!-- Business Name Column -->
+        <ng-container matColumnDef="dateLicenceStart">
+          <th mat-header-cell *matHeaderCellDef> Fecha inicial </th>
+          <td mat-cell *matCellDef="let row"> {{row.dateLicenceStart | date: 'dd/MM/yyyy'}} </td>
+        </ng-container>
+
+        <!-- Business Name Column -->
+        <ng-container matColumnDef="dateLicenceFinal">
+          <th mat-header-cell *matHeaderCellDef> Fecha final </th>
+          <td mat-cell *matCellDef="let row"> {{row.dateLicenceFinal | date: 'dd/MM/yyyy'}} </td>
+        </ng-container>
+
+        <!-- Price Month Column -->
+        <ng-container matColumnDef="priceMonth">
+          <th mat-header-cell *matHeaderCellDef> Precio mes </th>
+          <td mat-cell *matCellDef="let row"> {{row.priceMonth | number: '1.2-2'}} </td>
+        </ng-container>
+
+        <!-- Price Total Column -->
+        <ng-container matColumnDef="priceTotal">
+          <th mat-header-cell *matHeaderCellDef> Precio total </th>
+          <td mat-cell *matCellDef="let row"> {{row.priceTotal | number: '1.2-2'}} </td>
+        </ng-container>
+
+        <!-- Name State Licence Column -->
+        <ng-container matColumnDef="nameStateLicence">
+          <th mat-header-cell *matHeaderCellDef> Estado licencia </th>
+          <td mat-cell *matCellDef="let row"> 
+            <mat-chip-set>
+              <mat-chip>
+                {{row.nameStateLicence}}
+              </mat-chip>
+            </mat-chip-set>
+          </td>
+        </ng-container>
+        
+        <!-- State Column -->
+        <ng-container matColumnDef="idState" stickyEnd>
+          <th mat-header-cell *matHeaderCellDef class="text-center"> Acciones </th>
+          <td mat-cell *matCellDef="let row" class="text-center">
+            @if (row.i026StateLicence === 1) {
+              <button mat-icon-button
+                class="text-red-40" 
+                matTooltip="Terminar licencia"
+                (click)="openDeleteDialog(row.idCompanyLicence)">
+                <mat-icon>
+                  free_cancellation
+                </mat-icon>
+              </button>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+    <div class="table-pagination">
+      <mat-paginator
+        color="warn"
+        [pageSizeOptions]="[5]"
+      ></mat-paginator>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton="filled"
+    (click)="openRenewDialog()">
+    <mat-icon>
+      30fps_select
+    </mat-icon>
+    Renovar
+  </button>
+  <button matButton="filled"
+    [disabled]="companyLicenceForm.invalid" 
+    [loading]="loadingSave"
+    (click)="onSave()">
+    Guardar
+  </button>
+  <button matButton="filled" mat-dialog-close>Cancelar</button>
+</mat-dialog-actions>

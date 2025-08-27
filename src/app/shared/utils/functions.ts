@@ -1,4 +1,4 @@
-import { AbstractControl, ValidatorFn } from '@angular/forms';
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 import { FormValidator } from '@core';
 
@@ -37,6 +37,16 @@ export const FormErrorMessage = (control: AbstractControl, formValidator: FormVa
   }
   return c;
 };
+
+export const nonZeroValidator = (): (control: AbstractControl) => ValidationErrors | null => {
+  return (control: AbstractControl): ValidationErrors | null => {
+    const value = control.value;
+    if (value === 0 || value === '0' || value === null || value === undefined || value === '') {
+      return { nonZero: true };
+    }
+    return null;
+  };
+}
 
 const AutocompleteValidator = (control: AbstractControl): boolean => {
   return (typeof control.value === 'string');

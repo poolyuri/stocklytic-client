@@ -2,7 +2,7 @@
   display: block;
   padding: 1rem;
   margin-bottom: 1rem;
-  color: rgba(255, 255, 255, .87);
+  color: rgba(255, 255, 255, 0.87);
   background-color: #0074e9;
   border-radius: var(--mat-sys-corner-medium);
 
@@ -17,3 +17,38 @@
   font-size: 1.5rem;
   font-weight: 400;
 }
+
+.app-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .app-breadcrumb-item {
+    line-height: 1.125rem;
+    text-transform: capitalize;
+
+    > * {
+      vertical-align: middle;
+    }
+
+    > a.link {
+      color: currentColor;
+      text-decoration: none;
+
+      &:hover {
+        color: currentColor;
+        text-decoration: underline;
+      }
+    }
+
+    > .chevron {
+      width: 1.125rem;
+      height: 1.125rem;
+      font-size: 1.125rem;
+      user-select: none;
+    }
+  }

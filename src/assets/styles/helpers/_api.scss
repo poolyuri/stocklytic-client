@@ -16,6 +16,8 @@
 @use 'overflow';
 @use 'interaction';
 @use 'object';
+@use 'table';
+@use 'button';
 
 $utilities: functions.map-collect(
   variables.$utilities,

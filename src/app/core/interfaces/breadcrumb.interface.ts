@@ -1,5 +1,5 @@
 export interface BreadCrumb {
-    label: string;
-    url: string;
-    isFirst: boolean;
+  label: string;
+  url: string;
+  isFirst: boolean;
 }

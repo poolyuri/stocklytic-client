@@ -1,6 +1,26 @@
-<div class="app-page-header-inner">
-  <h1 class="app-page-title">{{title}} <small>{{subtitle}}</small></h1>
-  @if (!hideBreadcrumb) {
-    <app-breadcrumb [nav]="nav" />
-  }
+<div [class]="background ? `app-page-header ${color}` : ''">
+  <div [class]="background ? 'app-page-header-inner' : ''">
+    @if (background) {
+      <h1 class="app-page-title">
+        {{ title }} <small>{{ subtitle }}</small>
+      </h1>
+    }
+    @if (breadcrumb) {
+      <nav aria-label="breadcrumb">
+        <ol class="app-breadcrumb">
+          @for (item of navItems; track trackByNavItem($index, item); let isFirst =
+          $first) {
+          <li class="app-breadcrumb-item">
+            @if (isFirst) {
+            <a href="#" class="link">{{ item }}</a>
+            } @if (!isFirst) {
+            <mat-icon class="chevron">chevron_right</mat-icon>
+            <span>{{ item }}</span>
+            }
+          </li>
+          }
+        </ol>
+      </nav>
+    }
+  </div>
 </div>

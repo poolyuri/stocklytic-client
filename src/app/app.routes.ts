@@ -14,11 +14,16 @@ export const routes: Routes = [
     canActivateChild: [authChildGuard], // Protege las rutas hijas
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: Dashboard },
+      { path: 'dashboard', component: Dashboard, data: { animation: 'dashboard' } },
       {
         path: 'profile',
-        loadChildren: () =>
+        loadChildren: () => 
           import('./features/profile/profile.routes').then((m) => m.routes)
+      },
+      {
+        path: 'administration',
+        loadChildren: () =>
+          import('./features/administration/administration.routes').then((m) => m.routes)
       },
       {
         path: 'utilities',
